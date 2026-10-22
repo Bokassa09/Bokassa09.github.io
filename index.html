@@ -137,6 +137,9 @@ h3{margin:0;font-size:19px}
 .pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 .pact .btn{padding:8px 14px;font-size:14px;border-radius:10px}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
+.fig{margin:12px 0 0}
+.fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:#050914d9;backdrop-filter:blur(6px)}
@@ -442,6 +445,23 @@ var P=[
    {k:'handle_off_topic',t:{fr:'Hors sujet',en:'Off-topic'},d:{fr:'Troisième nœud : gère les questions hors du périmètre documentaire.',en:'Third node: handles questions outside the document scope.'}},
    {k:{fr:'Évaluation',en:'Evaluation'},t:'Faithfulness · Relevancy',d:{fr:'Évaluation maison de la qualité : <b>Faithfulness 0,67, Answer Relevancy 0,95</b>.',en:'In-house quality evaluation: <b>Faithfulness 0.67, Answer Relevancy 0.95</b>.'}},
    {k:'Docker',t:'Render',d:{fr:'Conteneurisé et déployé sur Render.',en:'Containerised and deployed on Render.'}}]},
+ {id:'ray',tag:{fr:'Deep Learning · Séries temporelles',en:'Deep Learning · Time series'},year:2026,title:{fr:'Ray Tune sur FordA : recherche d\'hyperparamètres d\'un CNN 1D',en:'Ray Tune on FordA: hyperparameter search for a 1D CNN'},
+  mini:['FordA','CNN 1D','Ray Tune','ASHA'],
+  prob:{fr:'Réduire le temps de recherche d\'hyperparamètres d\'un CNN 1D PyTorch qui classifie des séries temporelles (FordA : bruit de moteur, classification binaire, séries de 500 points).',en:'Reduce the hyperparameter search time of a PyTorch 1D CNN that classifies time series (FordA: engine noise, binary classification, series of 500 points).'},
+  app:{fr:'Comparaison de 3 configurations sur 20 essais de 20 epochs et 5 hyperparamètres (learning rate, nombre de filtres, taille du noyau, dropout, batch size) : séquentiel, Ray Tune, et Ray Tune avec l\'ordonnanceur ASHA, 6 essais en parallèle sur une seule machine.',en:'Comparison of 3 setups over 20 trials of 20 epochs and 5 hyperparameters (learning rate, number of filters, kernel size, dropout, batch size): sequential, Ray Tune, and Ray Tune with the ASHA scheduler, 6 trials in parallel on a single machine.'},
+  fig:{src:'assets/ray_forda_benchmark.png',alt:{fr:'Diagramme en barres du temps total de 20 essais : séquentiel 643 s, Ray sans ASHA 610 s, Ray avec ASHA 250 s.',en:'Bar chart of the total time of 20 trials: sequential 643 s, Ray without ASHA 610 s, Ray with ASHA 250 s.'},cap:{fr:'Temps de recherche de 20 essais : séquentiel, Ray, Ray + ASHA (machine 6 cœurs, WSL2, indicatif).',en:'Search time for 20 trials: sequential, Ray, Ray + ASHA (6-core machine, WSL2, indicative).'}},
+  res:{fr:'Séquentiel 643 s, Ray 610 s, Ray avec ASHA 250 s (environ 2,6 fois plus rapide). Meilleur modèle réentraîné avec 3 graines : accuracy test 0,887 ± 0,019.',en:'Sequential 643 s, Ray 610 s, Ray with ASHA 250 s (about 2.6 times faster). Best model retrained with 3 seeds: test accuracy 0.887 ± 0.019.'},
+  note:{fr:'Projet d\'apprentissage de Ray Tune. Sur ma machine (6 cœurs physiques, WSL2, une seule exécution par configuration), le gain vient surtout d\'ASHA, qui arrête tôt les mauvais essais, bien plus que du parallélisme seul. Temps indicatifs.',en:'Ray Tune learning project. On my machine (6 physical cores, WSL2, a single run per setup), the gain comes mostly from ASHA, which stops poor trials early, far more than from parallelism alone. Indicative timings.'},
+  tags:['Python','PyTorch','Ray Tune','Scikit-learn','NumPy','Matplotlib'],
+  gh:'https://github.com/Bokassa09/ray-timeseries-forda',
+  flow:[
+   {k:'FordA',t:{fr:'Données',en:'Data'},d:{fr:'Séries temporelles de 500 points (bruit de moteur), classification binaire.',en:'Time series of 500 points (engine noise), binary classification.'}},
+   {k:'CNN 1D',t:'PyTorch',d:{fr:'CNN 1D PyTorch qui classifie les séries.',en:'PyTorch 1D CNN that classifies the series.'}},
+   {k:{fr:'Recherche',en:'Search'},t:{fr:'5 hyperparamètres',en:'5 hyperparameters'},d:{fr:'Learning rate, nombre de filtres, taille du noyau, dropout, batch size. 20 essais de 20 epochs.',en:'Learning rate, number of filters, kernel size, dropout, batch size. 20 trials of 20 epochs.'}},
+   {k:{fr:'Séquentiel',en:'Sequential'},t:'643 s',d:{fr:'Référence : recherche d\'hyperparamètres séquentielle.',en:'Baseline: sequential hyperparameter search.'}},
+   {k:'Ray Tune',t:'610 s',d:{fr:'6 essais en parallèle sur une seule machine. Gain limité par rapport au séquentiel.',en:'6 trials in parallel on a single machine. Limited gain compared with sequential.'}},
+   {k:'Ray + ASHA',t:'250 s',d:{fr:'ASHA arrête tôt les mauvais essais : environ 2,6 fois plus rapide que le séquentiel.',en:'ASHA stops poor trials early: about 2.6 times faster than sequential.'}},
+   {k:{fr:'Évaluation',en:'Evaluation'},t:{fr:'3 graines',en:'3 seeds'},d:{fr:'Meilleur modèle réentraîné avec 3 graines : accuracy test 0,887 ± 0,019.',en:'Best model retrained with 3 seeds: test accuracy 0.887 ± 0.019.'}}]},
  {id:'bench',tag:'Deep Learning',year:2026,title:{fr:'Benchmark d\'architectures Deep Learning',en:'Deep Learning architecture benchmark'},
   mini:['CNN','LSTM','Transformer','Autoencoder'],
   prob:{fr:'Face à un problème de données, quelle architecture choisir et comment documenter ce choix pour qu\'une équipe puisse le réutiliser ?',en:'Given a data problem, which architecture to pick, and how to document the choice so a team can reuse it?'},
@@ -509,6 +529,7 @@ function renderProjects(){
     var body='<div class="pbody"><div class="ptag">'+tag+' · '+p.year+'</div><h3>'+title+'</h3>'+
       '<div class="pk"><b>'+L({fr:'Problème',en:'Problem'})+'</b><span>'+L(p.prob)+'</span>'+
       '<b>'+L({fr:'Approche',en:'Approach'})+'</b><span>'+L(p.app)+'</span></div>'+
+      (p.fig?'<figure class="fig"><img src="'+p.fig.src+'" alt="'+L(p.fig.alt)+'" width="900" height="600" loading="lazy"><figcaption>'+L(p.fig.cap)+'</figcaption></figure>':'')+
       '<div class="res">✓ '+L(p.res)+'</div>'+(p.note?'<div class="note" style="margin-top:10px">ℹ '+L(p.note)+'</div>':'')+
       '<div class="pact">'+
         (p.live?'<button class="btn primary" data-open="'+p.id+'" data-pane="demo">▶ '+L({fr:'Tester en direct',en:'Try it live'})+(p.newtab?' ↗':'')+'</button>':'')+
